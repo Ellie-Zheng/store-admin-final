@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" width="240" height="200" role="img" aria-label="SmartWatch X">
+  <title>SmartWatch X</title>
+  <rect width="240" height="200" rx="12" fill="#e6ece4" />
+  <path d="M101 13h38l7 47H94Zm-7 128h52l-7 47h-38Z" fill="#80967b" />
+  <path d="M108 13h24l4 47h-32Zm-4 128h32l-4 47h-24Z" fill="#8fa587" />
+  <rect x="79" y="50" width="82" height="101" rx="23" fill="#a7b9a5" />
+  <rect x="85" y="56" width="70" height="89" rx="18" fill="#253d3d" />
+  <rect x="89" y="60" width="62" height="81" rx="15" fill="#304b48" />
+  <rect x="162" y="79" width="6" height="18" rx="3" fill="#6e8b7d" />
+  <circle cx="120" cy="94" r="22" stroke="#c6d7aa" stroke-width="4" fill="none" />
+  <path d="M120 78v16l10 7" stroke="#dbe7be" stroke-width="3" fill="none" stroke-linecap="round" />
+  <path d="M109 128h22" stroke="#a9c7b3" stroke-width="4" stroke-linecap="round" />
+</svg>

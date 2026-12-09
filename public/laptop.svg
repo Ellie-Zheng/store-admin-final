@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" width="240" height="200" role="img" aria-label="UltraBook Pro">
+  <title>UltraBook Pro</title>
+  <rect width="240" height="200" rx="12" fill="#e7edf2" />
+  <rect x="38" y="29" width="164" height="112" rx="9" fill="#365462" />
+  <rect x="44" y="35" width="152" height="99" rx="4" fill="#b8cfce" />
+  <path d="M44 107 112 35h84v99H44Z" fill="#8cafb0" />
+  <path d="m100 134 96-70v70Z" fill="#608e96" />
+  <path d="M38 141h164l26 25c3 5-2 9-7 9H19c-5 0-10-4-7-9Z" fill="#c2d0d3" />
+  <path d="M21 164h198l9 2c3 5-2 9-7 9H19c-5 0-10-4-7-9Z" fill="#8da3ab" />
+  <path d="M98 143h44l7 15H91Z" fill="#9db4bc" />
+  <path d="M48 144h35m-41 6h41m73-6h36m-36 6h42" stroke="#6f8f99" stroke-width="2" stroke-linecap="round" />
+</svg>

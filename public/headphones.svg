@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" width="240" height="200" role="img" aria-label="NoiseFree Buds">
+  <title>NoiseFree Buds</title>
+  <rect width="240" height="200" rx="12" fill="#edebf2" />
+  <path d="M58 118V94a62 62 0 0 1 124 0v24" stroke="#344d50" stroke-width="20" fill="none" />
+  <path d="M59 90a61 61 0 0 1 122 0" stroke="#adc1b9" stroke-width="12" fill="none" />
+  <path d="M67 68a60 60 0 0 1 106 0" stroke="#c6d3c6" stroke-width="16" fill="none" stroke-linecap="round" />
+  <rect x="41" y="97" width="42" height="72" rx="20" fill="#476362" transform="rotate(-9 62 133)" />
+  <rect x="49" y="104" width="29" height="60" rx="14" fill="#91aaa0" transform="rotate(-9 62 133)" />
+  <rect x="157" y="97" width="42" height="72" rx="20" fill="#476362" transform="rotate(9 178 133)" />
+  <rect x="162" y="104" width="29" height="60" rx="14" fill="#91aaa0" transform="rotate(9 178 133)" />
+  <path d="M55 113v37m128-37v37" stroke="#b8cdc1" stroke-width="3" stroke-linecap="round" />
+</svg>
