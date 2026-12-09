@@ -2,9 +2,10 @@
   <nav>
     <div class="logo">
       <a href="/">
-        <img src="/algonquin-pet-store.png" alt="Algonquin Pet Store Logo">
+        <!-- Replace the original Pet Store logo with the Best Buy logo -->
+        <img src="/best-buy-logo.jpg" alt="Best Buy Logo">
       </a>
-      Admin Portal
+      Best Buy Admin Portal
     </div>
     <ul class="nav-links" :class="{ 'nav-links--open': isNavOpen }">
       <li><router-link to="/orders" @click="closeNav">Orders</router-link></li>
@@ -40,7 +41,8 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #333;
+  /* Match the navigation bar colour with the customer storefront */
+  background-color: #173b68;
   color: #fff;
   padding-top: 0.5rem;
   padding-left: 1rem;

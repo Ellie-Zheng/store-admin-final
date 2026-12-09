@@ -13,41 +13,42 @@
         <td><router-link :to="`/order/${order.orderId}`">{{ order.orderId }}</router-link></td>
         <td>{{ order.customerId }}</td>
         <td>{{ order.status }}</td>
-        <td>{{ orderTotal(order) }}</td>
+        <!-- Display the total order amount in CAD -->
+        <td>CAD ${{ orderTotal(order) }}</td>
       </tr>
     </table>
   </div>
   <div class="order-list" v-else>
     <h3>No orders to process</h3>
-  </div> 
+  </div>
 </template>
 
 <script>
-  export default {
-    name: 'OrderList',
-    props: ['orders'],
-    emits: ['fetchOrders', 'completeOrder'],
-    computed: {
-      hasOrders() {
-        return this.orders.length > 0
-      }
-    },
-    methods: {
-      fetchOrders() {
-        this.$emit('fetchOrders')
-      },
-      orderTotal(order) {
-        let total = 0;
-        order.items.forEach(item => {
-          total += item.price * item.quantity;
-        });
-        return total.toFixed(2);
-      }
-    },
-    beforeMount() {
-      this.fetchOrders()
+export default {
+  name: 'OrderList',
+  props: ['orders'],
+  emits: ['fetchOrders', 'completeOrder'],
+  computed: {
+    hasOrders() {
+      return this.orders.length > 0
     }
+  },
+  methods: {
+    fetchOrders() {
+      this.$emit('fetchOrders')
+    },
+    orderTotal(order) {
+      let total = 0;
+      order.items.forEach(item => {
+        total += item.price * item.quantity;
+      });
+      return total.toFixed(2);
+    }
+  },
+  beforeMount() {
+    this.fetchOrders()
   }
+}
 </script>
 
 <style scoped>

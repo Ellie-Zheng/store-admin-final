@@ -18,20 +18,21 @@
         <td><router-link :to="`/product/${product.id}`">{{ product.id }}</router-link></td>
         <td>{{ product.name }}</td>
         <td>{{ product.description }}</td>
-        <td>{{ product.price }}</td>
+        <!-- Display the product price in Canadian dollars -->
+        <td>CAD ${{ Number(product.price).toFixed(2) }}</td>
       </tr>
     </table>
   </div>
 </template>
 
 <script>
-  export default {
-    name: 'ProductList',
-    props: ['products'],
-    mounted() {
-      this.$emit('getProducts')
-    }
+export default {
+  name: 'ProductList',
+  props: ['products'],
+  mounted() {
+    this.$emit('getProducts')
   }
+}
 </script>
 
 <style scoped>

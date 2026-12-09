@@ -1,15 +1,8 @@
 <template>
   <TopNav />
-  <router-view
-    :orders="orders"
-    :products="products"
-    @fetchOrders="fetchOrders"
-    @completeOrder="completeOrder"
-    @addProductsToList="addProductsToList"
-    @updateProductInList="updateProductInList"
-    @getProduct="getProduct"
-    @getProducts="getProducts"
-  ></router-view>
+  <router-view :orders="orders" :products="products" @fetchOrders="fetchOrders" @completeOrder="completeOrder"
+    @addProductsToList="addProductsToList" @updateProductInList="updateProductInList" @getProduct="getProduct"
+    @getProducts="getProducts"></router-view>
 </template>
 
 <script>
@@ -81,7 +74,7 @@ export default {
         })
         .catch(error => console.error(error));
     },
-    async completeOrder(orderId) {      
+    async completeOrder(orderId) {
       // get the order and update the status
       const order = this.orders.find(order => order.orderId === orderId);
       const orderObject = JSON.stringify({ ...order, status: 2 });
@@ -113,6 +106,13 @@ export default {
 </script>
 
 <style>
+/* Use the same background colour as the customer storefront */
+body {
+  background-color: #f4f6f9;
+  margin: 0;
+  padding: 0;
+}
+
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -217,6 +217,7 @@ button:hover {
   margin-bottom: 10px;
 }
 
+/* Disable unused AI button styles.
 .ai-button {
   margin-left: 10px;
   padding: 10px 10px;
@@ -230,6 +231,7 @@ button:hover {
 .ai-button:hover {
   background-color: #005f8b;
 }
+*/
 
 textarea {
   width: 100%;

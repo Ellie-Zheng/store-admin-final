@@ -4,13 +4,14 @@
       <button class="button">Edit Product</button>
     </router-link>
   </div>
-  <br/>
+  <br />
   <div class="product-detail" v-if="productExists">
     <div class="product-image">
       <img :src="product.image" alt="Product Image">
     </div>
     <div class="product-info">
-      <h2>{{ product.name }} - {{ product.price }}</h2>
+      <!-- Display the product detail price in CAD -->
+      <h2>{{ product.name }} - CAD ${{ Number(product.price).toFixed(2) }}</h2>
       <small>Product ID: {{ product.id }}</small>
       <p>{{ product.description }}</p>
     </div>
@@ -21,18 +22,18 @@
 </template>
 
 <script>
-  export default {
-    name: 'ProductDetail',
-    props: ['products'],
-    computed: {
-      product() {
-        return this.products.find(product => product.id == this.$route.params.id)
-      },
-      productExists() {
-        return !!this.product
-      }
+export default {
+  name: 'ProductDetail',
+  props: ['products'],
+  computed: {
+    product() {
+      return this.products.find(product => product.id == this.$route.params.id)
     },
-  }
+    productExists() {
+      return !!this.product
+    }
+  },
+}
 </script>
 
 <style scoped>

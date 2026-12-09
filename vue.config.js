@@ -14,28 +14,28 @@ module.exports = defineConfig({
     client: false,
     webSocketServer: false,
     setupMiddlewares: (middlewares, devServer) => {
-      
+
       if (!devServer) {
         throw new Error('webpack-dev-server is not defined');
       }
 
       devServer.app.use(bodyParser.json())
-      
+
       // Health check
       devServer.app.get('/health', (_, res) => {
         const version = process.env.APP_VERSION || '0.1.0'
-        res.send({ status: 'ok', version: version})
+        res.send({ status: 'ok', version: version })
       })
 
       // Get all orders
       devServer.app.get('/makeline/order/fetch', (_, res) => {
         console.log(MAKELINE_SERVICE_URL)
         fetch(`${MAKELINE_SERVICE_URL}order/fetch`)
-        .then(response => response.json())
-        .then(orders => {
-          res.send(orders)
-        })
-        .catch(error => console.error(error));
+          .then(response => response.json())
+          .then(orders => {
+            res.send(orders)
+          })
+          .catch(error => console.error(error));
 
       })
 
@@ -138,61 +138,64 @@ module.exports = defineConfig({
           })
       })
 
-      // Get AI service health
-      devServer.app.get('/ai/health', (_, res) => {
-        fetch(`${PRODUCT_SERVICE_URL}ai/health`)
-          .then(response => response.json())
-          .then(health => {
-            res.send(health);
-          })
-          .catch(error => {
-            console.error(error);
-            res.status(500).send('Health check failed');
-          });
-      })
-
-      // Generate product description
-      devServer.app.post('/ai/generate/description', (req, res) => {
-        console.log('Generating product description')
-        const product = req.body
-        console.log(product)
-
-        fetch(`${PRODUCT_SERVICE_URL}ai/generate/description`, {
-          method: 'POST',
-          body: JSON.stringify(product),
-          headers: { 'Content-Type': 'application/json' }
-        })
-          .then(response => response.json())
-          .then(description => {
-            console.log(description);
-            res.send(description)
-          })
-          .catch(error => {
-            console.log(error)
-          })
-      })
-
-      // Generate product image
-      devServer.app.post('/ai/generate/image', (req, res) => {
-        console.log('Generating product image')
-        const product = req.body
-        console.log(product)
-
-        fetch(`${PRODUCT_SERVICE_URL}ai/generate/image`, {
-          method: 'POST',
-          body: JSON.stringify(product),
-          headers: { 'Content-Type': 'application/json' }
-        })
-          .then(response => response.json())
-          .then(image => {
-            console.log(image);
-            res.send(image)
-          })
-          .catch(error => {
-            console.log(error)
-          })
-      })
-
+      /* Disable AI proxy routes for the Final Project.
+         Product descriptions and images are now managed manually.
+      
+            // Get AI service health
+            devServer.app.get('/ai/health', (_, res) => {
+              fetch(`${PRODUCT_SERVICE_URL}ai/health`)
+                .then(response => response.json())
+                .then(health => {
+                  res.send(health);
+                })
+                .catch(error => {
+                  console.error(error);
+                  res.status(500).send('Health check failed');
+                });
+            })
+      
+            // Generate product description
+            devServer.app.post('/ai/generate/description', (req, res) => {
+              console.log('Generating product description')
+              const product = req.body
+              console.log(product)
+      
+              fetch(`${PRODUCT_SERVICE_URL}ai/generate/description`, {
+                method: 'POST',
+                body: JSON.stringify(product),
+                headers: { 'Content-Type': 'application/json' }
+              })
+                .then(response => response.json())
+                .then(description => {
+                  console.log(description);
+                  res.send(description)
+                })
+                .catch(error => {
+                  console.log(error)
+                })
+            })
+      
+            // Generate product image
+            devServer.app.post('/ai/generate/image', (req, res) => {
+              console.log('Generating product image')
+              const product = req.body
+              console.log(product)
+      
+              fetch(`${PRODUCT_SERVICE_URL}ai/generate/image`, {
+                method: 'POST',
+                body: JSON.stringify(product),
+                headers: { 'Content-Type': 'application/json' }
+              })
+                .then(response => response.json())
+                .then(image => {
+                  console.log(image);
+                  res.send(image)
+                })
+                .catch(error => {
+                  console.log(error)
+                })
+            })
+      */
       return middlewares;
     }
 
